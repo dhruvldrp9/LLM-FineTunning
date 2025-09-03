@@ -1,0 +1,46 @@
+# Default Configuration for LLM Fine Tuning
+
+# Model Configuration
+model:
+  name: "microsoft/DialoGPT-medium"
+  max_length: 512
+  padding: "max_length"
+  truncation: true
+
+# Training Configuration
+training:
+  batch_size: 4
+  learning_rate: 5e-5
+  num_epochs: 3
+  warmup_steps: 100
+  weight_decay: 0.01
+  gradient_accumulation_steps: 4
+  max_grad_norm: 1.0
+  
+# Data Configuration
+data:
+  train_file: "data/train.jsonl"
+  validation_file: "data/validation.jsonl"
+  test_file: "data/test.jsonl"
+  text_column: "text"
+  max_seq_length: 512
+  
+# Output Configuration
+output:
+  output_dir: "outputs/"
+  save_steps: 500
+  eval_steps: 500
+  logging_steps: 100
+  
+# Hardware Configuration
+hardware:
+  device: "auto"  # "auto", "cpu", "cuda", "mps"
+  fp16: false
+  bf16: false
+  
+# Logging Configuration
+logging:
+  use_wandb: false
+  use_tensorboard: true
+  log_level: "INFO"
+
